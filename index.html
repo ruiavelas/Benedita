@@ -121,7 +121,7 @@ button{font-family:inherit;cursor:pointer}
 .bowlw.shake{-webkit-animation:shake .45s;animation:shake .45s}
 .rim{position:absolute;left:0;top:24px;width:260px;height:44px;border-radius:50%;background:#cfe2f3;border:6px solid #fff}
 .bowl{position:absolute;left:0;top:46px;width:260px;height:124px;border-radius:0 0 130px 130px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,170,210,.32));border:6px solid #fff;border-top:0;box-shadow:0 6px 0 #f3a6cf}
-.inside{position:absolute;left:6px;top:46px;width:248px;height:118px;border-radius:0 0 124px 124px;overflow:hidden;background:linear-gradient(#d9e9f7,#b9d3ec)}
+.inside{position:absolute;left:6px;top:46px;width:248px;height:118px;border-radius:0 0 124px 124px;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black);-webkit-transform:translateZ(0);background:linear-gradient(#d9e9f7,#b9d3ec)}
 .liq2{opacity:.82;box-shadow:inset 0 3px 0 #ffffff,inset 0 5px 0 #c9d8e8}
 .liq2,.fill{position:absolute;left:0;right:0;bottom:0;height:0;-webkit-transition:height .5s,opacity .4s;transition:height .5s,opacity .4s}
 .fill{opacity:0}
@@ -300,7 +300,7 @@ button{font-family:inherit;cursor:pointer}
 .dname{position:absolute!important;top:10px;left:0;right:0;text-align:center;font-size:24px;font-weight:bold;z-index:3!important}
 .btn.sm2{font-size:16px;padding:4px 8px;min-height:34px;vertical-align:middle}
 .dwrap{height:82%;max-height:620px;-webkit-transform-origin:50% 50%;transform-origin:50% 50%;cursor:grab}
-.dwrap svg{height:100%;width:auto;display:block}
+.dwrap svg{width:100%;height:100%;display:block}
 .dctl{position:absolute!important;left:0;right:0;bottom:10px;text-align:center;z-index:3!important;white-space:nowrap;overflow-x:auto}
 .dctl .btn{margin:2px}
 .dtabs{text-align:center;margin-bottom:4px}
@@ -312,7 +312,7 @@ button{font-family:inherit;cursor:pointer}
 .dgc small{color:#b04a8f}
 .dgp{display:block;width:100%;height:250px;border:0;border-radius:14px;padding:4px 0;overflow:hidden}
 .dgp{position:relative}
-.dgp>svg{position:relative;height:100%;width:auto}
+.dgp>svg{position:relative;height:242px;width:121px}
 .dgbg{position:absolute;left:0;top:0;right:0;bottom:0}
 .dgbg svg{width:100%;height:100%}
 .ddeco svg{width:100%;height:100%;display:block}
@@ -1342,7 +1342,8 @@ function showDoll(){onResize=null;app.innerHTML='';var c=cfg();
   var ctl=el('div','dctl');st.appendChild(ctl);
   function drawBg(){deco.innerHTML=sceneSVG(c.bg);nm.style.color=c.bg===2?'#fff':'#b04a8f';}
   function drawName(){nm.innerHTML='👑 Princesa '+c.name+' <button class="btn sm2">🔀</button>';on(nm.lastChild,function(){var o=c.name;while(c.name===o)c.name=pick(DNAMES);save();drawName();});}
-  function draw(){dw.innerHTML=dollSVG(c,P.view);}
+  function sizeDoll(){var h=Math.max(220,Math.min(620,st.clientHeight*.8)),w=h/2;dw.style.height=h+'px';dw.style.width=w+'px';var sv=dw.firstChild;if(sv&&sv.setAttribute){sv.setAttribute('width',w);sv.setAttribute('height',h);}}
+  function draw(){dw.innerHTML=dollSVG(c,P.view);sizeDoll();}
   function spin(dir,cb){tf(dw,'scaleX(.05)',130);setTimeout(function(){P.view=(P.view+dir+4)%4;draw();tf(dw,'scaleX(1)',130);if(cb)setTimeout(cb,150);},140);}
   function B(t,f){var b=el('button','btn',t);on(b,f);ctl.appendChild(b);return b;}
   B('↺',function(){spin(-1);});B('🔄 Dar a volta',function(){var n=0;(function go(){if(n++<4)spin(1,function(){setTimeout(go,180);});})();});B('↻',function(){spin(1);});
@@ -1364,7 +1365,7 @@ function showDoll(){onResize=null;app.innerHTML='';var c=cfg();
       else for(var q=0;q<R.c.length;q++)(function(col){var d=el('button','dot'+(c[R.k]===col?' cur':''));d.style.background=col;d.style.display='inline-block';d.style.margin='4px';
           on(d,function(){c[R.k]=col;if(R.k==='lipc')c.lips=1;if(R.k==='dc'||R.k==='c2')c.wear=0;if(R.k==='tcol'||R.k==='bcol')c.wear=1;save();draw();renderSide();});w.appendChild(d);})(R.c[q]);
       side.appendChild(w);})(T.rows[r]);}
-  drawBg();drawName();draw();renderSide();
+  drawBg();drawName();draw();renderSide();setTimeout(sizeDoll,60);onResize=sizeDoll;
   setTimeout(function(){toast('👆 Arrasta a princesa para os lados<br><span style="font-size:19px">para a ver a rodar!</span>');},400);}
 function surprise(c){c.hl=Math.floor(rnd(0,4));c.curly=Math.random()<.4?1:0;c.fringe=Math.floor(rnd(0,3));c.style=Math.floor(rnd(0,4));c.hc=pick(HAIR);
   c.wear=Math.random()<.55?0:1;c.dr=Math.floor(rnd(0,DRESS.length));c.dc=pick(CLOTH);c.dp=Math.floor(rnd(0,PATS.length));c.c2=pick(CLOTH);c.frill=Math.random()<.6?1:0;
