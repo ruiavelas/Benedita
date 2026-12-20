@@ -371,6 +371,7 @@ button{font-family:inherit;cursor:pointer}
 .proom{overflow:hidden;background:repeating-linear-gradient(90deg,#e9f6ff 0,#e9f6ff 50px,#dcefff 50px,#dcefff 100px)}
 .pchk{position:absolute!important;left:8px;top:8px;right:8px;z-index:3!important;text-align:center}
 .pwrap svg{width:100%;height:100%;display:block}
+.ver{position:absolute!important;left:12px;bottom:12px;font-size:13px;color:#b04a8f;opacity:.7;pointer-events:none}
 .pais{position:absolute!important;right:12px;bottom:12px;border:0;border-radius:14px;padding:8px 14px;background:rgba(255,255,255,.7);color:#b04a8f;font-size:16px;z-index:5}
 .hold{position:relative;overflow:hidden;background:#e5392f!important}.hold i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.4)}.hold span{position:relative}
 .money{background:#fff8d6!important;color:#8a6200!important;font-weight:bold}
@@ -426,7 +427,7 @@ button{font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<script>(function(){var ac=window.applicationCache;if(!ac)return;function up(){try{if(ac.status===4){ac.swapCache();location.reload();}}catch(e){}}ac.addEventListener('updateready',up);up();})();</script>
+<script>var APPVER='17';(function(){var ac=window.applicationCache;if(!ac)return;function up(){try{if(ac.status===4){ac.swapCache();location.reload();}}catch(e){}}ac.addEventListener('updateready',up);up();})();</script>
 
 <div id="app">
   <div class="home"><h1>O Mundo da Benedita</h1><p>A carregar…</p></div>
@@ -497,7 +498,7 @@ function showHome(){onResize=null;app.innerHTML='';
   var ps=store.pets&&store.pets.money!=null?store.pets.money:0;var c6=el('button','card','<span class="e">🐶</span>Salão Patinhas<small>'+(ps?('💰 '+ps+' moedas'):'Cuida de cães e gatos')+'</small>');
   on(c1,function(){showHouse();});on(c2,function(){showBook();});on(c3,function(){showDoll();});on(c4,function(){showMakeup();});on(c5,function(){showColorBook();});on(c6,function(){showPets();});
   cards.appendChild(c1);cards.appendChild(c2);cards.appendChild(c3);cards.appendChild(c4);cards.appendChild(c5);cards.appendChild(c6);h.appendChild(cards);
-  var pb=el('button','pais','⚙️ Pais');on(pb,parentsB);h.appendChild(pb);app.appendChild(h);}
+  var pb=el('button','pais','⚙️ Pais');on(pb,parentsB);h.appendChild(pb);h.appendChild(el('div','ver','versão '+APPVER));app.appendChild(h);}
 function holdB(label,done){var b=el('button','btn big hold','<i></i><span>'+label+'</span>'),fill=b.firstChild,tm=null,t0=0;
   function st(e){e.preventDefault();t0=Date.now();tm=setInterval(function(){var p=Math.min(1,(Date.now()-t0)/2500);fill.style.width=(p*100)+'%';if(p>=1){clearInterval(tm);tm=null;done();}},50);}
   function en(){if(tm){clearInterval(tm);tm=null;}fill.style.width='0';}
@@ -1643,7 +1644,7 @@ function hairM(c,front){var h=c.hc,s='',dk=shade(h,-22);
     if(c.hs===1)s+=bumps(curlEdge(82,220,72,430).concat(curlEdge(318,220,328,430),curlEdge(72,430,328,430)),14,h);
     return s;}
   s+='<path d="M94 200 Q88 90 200 72 Q312 90 306 200 Q296 128 230 112 Q190 104 150 118 Q104 138 94 200Z" fill="'+h+'"/>';
-  if(c.hs===3)s+='<path d="M108 168 Q200 80 292 168 L292 186 Q270 168 250 182 Q226 166 200 182 Q174 166 150 182 Q128 168 108 186Z" fill="'+h+'"/>';
+  if(c.hs===3)s+='<path d="M94 200 Q104 136 150 116 Q190 100 230 110 Q296 126 306 200 Q286 172 264 188 Q240 166 214 186 Q190 166 166 186 Q142 168 120 188 Q104 178 94 200Z" fill="'+h+'" stroke="'+h+'" stroke-width="4" stroke-linejoin="round"/>';
   else if(c.hs!==2)s+='<path d="M200 76 Q150 96 110 190 Q130 130 180 116Z" fill="'+dk+'" opacity=".25"/>';
   if(c.hs===1)s+=bumps([[104,170],[112,140],[128,116],[152,100],[248,100],[272,116],[288,140],[296,170]],13,h);
   if(c.hs===0||c.hs===1)s+='<path d="M96 196 Q86 280 104 400 L122 400 Q106 290 112 214Z" fill="'+h+'"/><path d="M304 196 Q314 280 296 400 L278 400 Q294 290 288 214Z" fill="'+h+'"/>';
@@ -1678,7 +1679,7 @@ function faceSVG(c0,uid,part){var c=mmig(c0),s='',sk=c.skin,dk=shade(sk,-18),u=u
   if(c.freck)s+=bumps([[160,262],[170,268],[154,270],[176,258],[240,262],[230,268],[246,270],[224,258],[196,256],[204,258]],1.6,shade(sk,-35));
   for(var i=0;i<c.st.length;i++){var t=c.st[i];s+='<text x="'+t.x+'" y="'+t.y+'" font-size="'+(t.s||26)+'" text-anchor="middle" dominant-baseline="central">'+t.e+'</text>';}
   s+=hairM(c,true);
-  if(c.band)s+='<path d="M104 180 Q200 70 296 180" stroke="'+c.bandc+'" stroke-width="14" fill="none" stroke-linecap="round"/>'+(c.band===2?'<path d="M262 112 l26 -14 l0 30z M262 112 l-6 -28 l26 6z" fill="'+c.bandc+'"/>'+circ5(262,112,7,shade(c.bandc,-15)):'')+(c.band===3?bumps([[140,116],[170,96],[200,90],[230,96],[260,116]],8,'#fff')+bumps([[140,116],[170,96],[200,90],[230,96],[260,116]],3.5,'#ffc21a'):'');}
+  if(c.band)s+='<path d="M98 178 Q200 8 302 178" stroke="'+c.bandc+'" stroke-width="14" fill="none" stroke-linecap="round"/>'+(c.band===2?'<path d="M262 124 l26 -14 l0 30z M262 124 l-6 -28 l26 6z" fill="'+c.bandc+'"/>'+circ5(262,124,7,shade(c.bandc,-15)):'')+(c.band===3?bumps([[139,124],[169,101],[200,93],[231,101],[261,124]],8,'#fff')+bumps([[139,124],[169,101],[200,93],[231,101],[261,124]],3.5,'#ffc21a'):'');}
   return '<svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'+defs+s+'</svg>';}
 /* mão para a manicure */
 var NAILP=[[116,128,-14],[166,76,-5],[218,64,3],[268,92,10],[322,250,38]];
@@ -2368,15 +2369,14 @@ function showPetRoom(qi){onResize=null;app.innerHTML='';var P=pstore(),a=P.queue
   var warned={},seed=0;function warn(k,m){if(!warned[k]){warned[k]=1;toast(m);setTimeout(function(){warned[k]=0;},2500);}}
   function stamp(t,x,y){var cs,i,c,ch=0;seed++;
     if(t==='champo'){cs=cellsNear(x,y,22);if(!cs.length)return;var lv=0;for(i=0;i<cs.length;i++){c=cs[i];a.fo[c]=Math.min(1,+(a.fo[c]+.12).toFixed(2));a.wt[c]=Math.max(a.wt[c],.5);lv=Math.max(lv,a.fo[c]);}
-      foamDab(x,y,lv);maskL(S);if(!a.washed&&cnt(a.fo,.3)>=PCELLS.length*.55){a.washed=1;ch=1;toast('Que espuma! 🛁 Agora passa o chuveiro 🚿');}}
+      foamDab(x,y,lv);DM.S=DM.F=1;if(!a.washed&&cnt(a.fo,.3)>=PCELLS.length*.55){a.washed=1;ch=1;toast('Que espuma! 🛁 Agora passa o chuveiro 🚿');}}
     else if(t==='chuveiro'){cs=cellsNear(x,y,26);if(!cs.length)return;var hadF=0;for(i=0;i<cs.length;i++){c=cs[i];if(a.fo[c]>0)hadF=1;a.fo[c]=0;a.wt[c]=1;}
-      erase(F,x,y,28,1);erase(S,x,y,30,1);wetDab(x,y,24,.4,seed);maskL(F);
+      erase(F,x,y,28,1);erase(S,x,y,30,1);wetDab(x,y,24,.4,seed);DM.F=DM.W=1;
       for(i=0;i<7;i++)if(a.dirt[i]&&Math.abs(PDIRT[i][0]-x)<34&&Math.abs(PDIRT[i][1]-y)<34){if(a.washed||hadF){a.dirt[i]=0;ch=1;}else warn('sh','Primeiro o champô! Esfrega com 🛁 champô');}}
     else if(t==='secador'){cs=cellsNear(x,y,30);if(!cs.length)return;for(i=0;i<cs.length;i++){c=cs[i];if(a.fo[c]>0){warn('fo','Primeiro tira a espuma com o chuveiro 🚿');return;}}
       for(i=0;i<cs.length;i++){c=cs[i];a.wt[c]=Math.max(0,+(a.wt[c]-.1).toFixed(2));}erase(W,x,y,30,.16);erase(F,x,y,26,.2);}
     else if(t==='escova'){cs=cellsNear(x,y,20);if(!cs.length)return;for(i=0;i<cs.length;i++)if(a.wt[cs[i]]>.2||a.fo[cs[i]]>0){warn('wt','Primeiro seca o pelo com o secador 💨');return;}
       for(i=0;i<cs.length;i++){c=cs[i];if(a.tf[c]===1){a.tf[c]=2;sleek((c%20)*20+10,Math.floor(c/20)*20+10);}}}
-    if(t==='champo'||t==='chuveiro')maskL(t==='champo'?F:W);
     if(ch)drawBase();}
   function finish(){var ch=0,lim=Math.ceil(PCELLS.length*.1),i;if(a.washed&&!cnt(a.fo,0)&&PT.tool!=='chuveiro'){clr(S);clr(F);}if(!cntEq(a.tf,1))clr(T);
     if(a.washed&&cnt(a.fo,0)&&cnt(a.fo,0)<=lim&&PT.tool==='chuveiro'){for(i=0;i<400;i++)if(a.fo[i]>0){a.fo[i]=0;a.wt[i]=1;}clr(S);clr(F);ch=1;}
@@ -2388,9 +2388,12 @@ function showPetRoom(qi){onResize=null;app.innerHTML='';var P=pstore(),a=P.queue
   function showFx(q){var t=PT.tool,k=t==='unhas'?'tesoura':t;if(!PTOOL[k]){fx.style.display='none';return;}var sr=st.getBoundingClientRect(),T0=PTOOL[k];
     if(fx.getAttribute('data-k')!==k){fx.innerHTML=toolSVG(k);fx.setAttribute('data-k',k);}fx.style.display='block';fx.style.left=(q.x-sr.left-T0.hx)+'px';fx.style.top=(q.y-sr.top-T0.hy)+'px';}
   var last=null;
+  var DM={},pend=null,rafOn=false,RAF=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(f){return setTimeout(f,16);};
+  function flush(){rafOn=false;if(!pend)return;var p=pend,t=pend.t;pend=null;var L=last||p,dx=p.x-L.x,dy=p.y-L.y,d=Math.sqrt(dx*dx+dy*dy),n=Math.max(1,Math.ceil(d/(t==='escova'?7:11))),i;
+    if(n>14)n=14;for(i=1;i<=n;i++)stamp(t,L.x+dx*i/n,L.y+dy*i/n);last={x:p.x,y:p.y};
+    if(DM.F)maskL(F);if(DM.S)maskL(S);if(DM.W)maskL(W);DM={};}
   function act(q,first){var p=svgP(q),t=PT.tool,i;showFx(q);
-    if(t==='champo'||t==='chuveiro'||t==='secador'||t==='escova'){var L=first||!last?p:last,dx=p.x-L.x,dy=p.y-L.y,d=Math.sqrt(dx*dx+dy*dy),n=Math.max(1,Math.ceil(d/7));
-      for(i=1;i<=n;i++)stamp(t,L.x+dx*i/n,L.y+dy*i/n);last=p;return;}
+    if(t==='champo'||t==='chuveiro'||t==='secador'||t==='escova'){if(first){last=null;pend={x:p.x,y:p.y,t:t};flush();return;}pend={x:p.x,y:p.y,t:t};if(!rafOn){rafOn=true;RAF(flush);}return;}
     if(!first)return;
     if(t==='unhas'){fx.innerHTML=toolSVG('tesoura',false);setTimeout(function(){fx.innerHTML=toolSVG('tesoura',true);},200);
       var best=-1,bd=24*24;for(i=0;i<6;i++){var c2=PCLAW[i],dd=(c2[0]-p.x)*(c2[0]-p.x)+(c2[1]+3-p.y)*(c2[1]+3-p.y);if(a.claws[i]&&dd<bd){bd=dd;best=i;}}
@@ -2403,7 +2406,7 @@ function showPetRoom(qi){onResize=null;app.innerHTML='';var P=pstore(),a=P.queue
       if(bi>=0){if(!a.nc)a.nc=[];a.nc[bi]=PT.nc;drawBase();var pn=0;for(i=0;i<6;i++)if(a.nc[i])pn++;toast(pn<6?'💅 Faltam '+(6-pn):'💅 Unhas lindas!');}}}
   function down(ev){ev.preventDefault();last=null;act(pt(ev),true);
     function mv(e){e.preventDefault();act(pt(e),false);}
-    function up(){if(PT.tool!=='unhas')fx.style.display='none';last=null;finish();save();document.removeEventListener('touchmove',mv);document.removeEventListener('mousemove',mv);document.removeEventListener('touchend',up);document.removeEventListener('mouseup',up);}
+    function up(){if(pend)flush();if(PT.tool!=='unhas')fx.style.display='none';last=null;finish();save();document.removeEventListener('touchmove',mv);document.removeEventListener('mousemove',mv);document.removeEventListener('touchend',up);document.removeEventListener('mouseup',up);}
     document.addEventListener('touchmove',mv,{passive:false});document.addEventListener('mousemove',mv);document.addEventListener('touchend',up);document.addEventListener('mouseup',up);}
   pw.addEventListener('touchstart',down,{passive:false});pw.addEventListener('mousedown',down);
   var TOOLS=[['champo','Champô'],['chuveiro','Chuveiro'],['secador','Secador'],['escova','Escova']];if(svOn('unhas'))TOOLS.push(['unhas','Cortar unhas']);if(svOn('verniz'))TOOLS.push(['verniz','💅 Verniz']);
